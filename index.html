@@ -18,19 +18,13 @@
     const scriptURL = "https://script.google.com/macros/s/AKfycbxVVgJR_uaIRRSRL_1BzhKUHMakGwot-P56oL65j5VdGzYPPdmOyppJo50Cjy41Sha6/exec;"
 
     function onScanSuccess(decodedText) {
-      try {
-        const data = JSON.parse(decodedText);
-        fetch(scriptURL, {
-          method: "POST",
-          body: JSON.stringify(data),
-          headers: { "Content-Type": "application/json" }
-        })
-        .then(res => res.text())
-        .then(msg => document.getElementById("status").innerText = msg)
-        .catch(err => document.getElementById("status").innerText = "Error: " + err);
-      } catch (e) {
-        document.getElementById("status").innerText = "Invalid QR Code";
-      }
+     try {
+  const data = JSON.parse(decodedText);
+  // send to backend...
+} catch (e) {
+  document.getElementById("status").innerText = "Invalid QR Code format";
+}
+
     }
 
     new Html5Qrcode("reader").start(
@@ -41,3 +35,4 @@
   </script>
 </body>
 </html>
+
