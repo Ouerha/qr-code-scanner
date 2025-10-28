@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>QR Attendance Scanner</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 20px; }
+    #reader { width: 300px; margin: auto; }
+    #status { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Scan Student QR Code</h2>
+  <div id="reader"></div>
+  <div id="status"></div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxVVgJR_uaIRRSRL_1BzhKUHMakGwot-P56oL65j5VdGzYPPdmOyppJo50Cjy41Sha6/exec;"
+
+    function onScanSuccess(decodedText) {
+      try {
+        const data = JSON.parse(decodedText);
+        fetch(scriptURL, {
+          method: "POST",
+          body: JSON.stringify(data),
+          headers: { "Content-Type": "application/json" }
+        })
+        .then(res => res.text())
+        .then(msg => document.getElementById("status").innerText = msg)
+        .catch(err => document.getElementById("status").innerText = "Error: " + err);
+      } catch (e) {
+        document.getElementById("status").innerText = "Invalid QR Code";
+      }
+    }
+
+    new Html5Qrcode("reader").start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: 250 },
+      onScanSuccess
+    );
+  </script>
+</body>
+</html>
